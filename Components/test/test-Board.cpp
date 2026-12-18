@@ -81,9 +81,9 @@ TEST(Board, At_index)
             });
 
         Board board(boardData);
-        for (int i = 0; i < 9; ++i)
+        for (int j = 0; j < 9; ++j)
         {
-            EXPECT_EQ(board.at(i), boardData[i]);
+            EXPECT_EQ(board.at(j), boardData[j]);
         }
     }
 }
@@ -132,9 +132,9 @@ TEST(Board, Set_index)
                 x = static_cast<Board::Cell>((static_cast<int>(x) + 1) % 3);
             });
 
-        for (int i = 0; i < 9; ++i)
+        for (int j = 0; j < 9; ++j)
         {
-            board.set(i, boardData[i]);
+            board.set(j, boardData[j]);
         }
 
         EXPECT_EQ(board.value(), boardData);

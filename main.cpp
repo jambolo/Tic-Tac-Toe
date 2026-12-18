@@ -48,7 +48,7 @@ static int parseCommandLine(int argc, char * argv[])
 }
 
 // SDL3 main callback functions
-static SDL_AppResult SDL_AppInit(void ** appstate, int argc, char * argv[])
+SDL_AppResult SDL_AppInit(void ** /*appstate*/, int argc, char * argv[])
 {
     parseCommandLine(argc, argv);
 
@@ -64,7 +64,7 @@ static SDL_AppResult SDL_AppInit(void ** appstate, int argc, char * argv[])
     return SDL_APP_CONTINUE;
 }
 
-static SDL_AppResult SDL_AppIterate(void * appstate)
+SDL_AppResult SDL_AppIterate(void * /*appstate*/)
 {
     if (!g_game)
     {
@@ -74,7 +74,7 @@ static SDL_AppResult SDL_AppIterate(void * appstate)
     return g_game->iterate();
 }
 
-static SDL_AppResult SDL_AppEvent(void * appstate, SDL_Event * event)
+SDL_AppResult SDL_AppEvent(void * /*appstate*/, SDL_Event * event)
 {
     if (!g_game)
     {
@@ -84,7 +84,7 @@ static SDL_AppResult SDL_AppEvent(void * appstate, SDL_Event * event)
     return g_game->handleEvent(event);
 }
 
-static void SDL_AppQuit(void * appstate, SDL_AppResult result)
+void SDL_AppQuit(void * /*appstate*/, SDL_AppResult /*result*/)
 {
     g_game.reset();
 }

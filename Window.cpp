@@ -88,15 +88,23 @@ void Window::drawGrid()
     // Vertical lines
     for (int i = 1; i < 3; ++i)
     {
-        int x = boardOffsetX_ + i * cellSize_;
-        SDL_RenderLine(renderer_, x, boardOffsetY_, x, boardOffsetY_ + 3 * cellSize_);
+        auto x = static_cast<float>(boardOffsetX_ + i * cellSize_);
+        SDL_RenderLine(renderer_,
+                       x,
+                       static_cast<float>(boardOffsetY_),
+                       x,
+                       static_cast<float>(boardOffsetY_ + 3 * cellSize_));
     }
 
     // Horizontal lines
     for (int i = 1; i < 3; ++i)
     {
-        int y = boardOffsetY_ + i * cellSize_;
-        SDL_RenderLine(renderer_, boardOffsetX_, y, boardOffsetX_ + 3 * cellSize_, y);
+        auto y = static_cast<float>(boardOffsetY_ + i * cellSize_);
+        SDL_RenderLine(renderer_,
+                       static_cast<float>(boardOffsetX_),
+                       y,
+                       static_cast<float>(boardOffsetX_ + 3 * cellSize_),
+                       y);
     }
 
     // Border
@@ -111,9 +119,9 @@ void Window::drawX(int row, int col)
 {
     SDL_SetRenderDrawColor(renderer_, 255, 0, 0, 255); // Red X
 
-    int x    = boardOffsetX_ + col * cellSize_ + 10;
-    int y    = boardOffsetY_ + row * cellSize_ + 10;
-    int size = cellSize_ - 20;
+    auto x    = static_cast<float>(boardOffsetX_ + col * cellSize_ + 10);
+    auto y    = static_cast<float>(boardOffsetY_ + row * cellSize_ + 10);
+    auto size = static_cast<float>(cellSize_ - 20);
 
     // Draw X as two diagonal lines
     SDL_RenderLine(renderer_, x, y, x + size, y + size);
@@ -132,15 +140,15 @@ void Window::drawO(int row, int col)
     int const points = 32;
     for (int i = 0; i < points; ++i)
     {
-        float angle1 = (2.0f * M_PI * i) / points;
-        float angle2 = (2.0f * M_PI * (i + 1)) / points;
+        auto angle1 = static_cast<float>((2.0 * M_PI * i) / points);
+        auto angle2 = static_cast<float>((2.0 * M_PI * (i + 1)) / points);
 
         int x1 = centerX + static_cast<int>(radius * cos(angle1));
         int y1 = centerY + static_cast<int>(radius * sin(angle1));
         int x2 = centerX + static_cast<int>(radius * cos(angle2));
         int y2 = centerY + static_cast<int>(radius * sin(angle2));
 
-        SDL_RenderLine(renderer_, x1, y1, x2, y2);
+        SDL_RenderLine(renderer_, static_cast<float>(x1), static_cast<float>(y1), static_cast<float>(x2), static_cast<float>(y2));
     }
 }
 

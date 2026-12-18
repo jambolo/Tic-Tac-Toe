@@ -49,7 +49,8 @@ void ComputerPlayer::move(TicTacToeState * pState)
 
     // Find the best response to the current state
     auto pCopy = std::make_shared<TicTacToeState>(*pState);
-    gameTree_->findBestResponse(std::static_pointer_cast<GamePlayer::GameState>(pCopy));
+    auto pBase = std::static_pointer_cast<GamePlayer::GameState>(pCopy);
+    gameTree_->findBestResponse(pBase);
     auto pResponse = std::dynamic_pointer_cast<TicTacToeState>(pCopy->response_);
     assert(pResponse);
     *pState = *pResponse;
@@ -59,7 +60,7 @@ void ComputerPlayer::move(TicTacToeState * pState)
 #endif
 }
 
-std::vector<GamePlayer::GameState *> ComputerPlayer::responseGenerator(GamePlayer::GameState const & state, int depth)
+std::vector<GamePlayer::GameState *> ComputerPlayer::responseGenerator(GamePlayer::GameState const & state, int /*depth*/)
 {
     std::vector<GamePlayer::GameState *> responses;
     TicTacToeState const *               pTTTState = dynamic_cast<TicTacToeState const *>(&state);

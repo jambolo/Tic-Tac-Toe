@@ -13,7 +13,7 @@ Play a game of Tic-Tac-Toe against a computer opponent.
 ### Build Environment
 The project uses CMake.
 - There is no installation functionality.
-- Tests are built if BUILD_TESTING is enabled.
+- Tests are built if Tic-Tac-Toe_BUILD_TESTS is enabled.
 - CMake 3.21 or higher
 - C++17 compatible compiler
 
@@ -22,3 +22,4 @@ The project uses CMake.
 - CLI11 - for command line argument parsing
 - GTest - for unit testing
 - GamePlayer - my generic two-player perfect information game player (https://github.com/jambolo/GamePlayer)
+- SDL3 - for rendering the game
